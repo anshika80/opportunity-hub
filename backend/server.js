@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import connectDB from "./src/config/db.js";
+import healthRoutes from "./src/routes/healthRoutes.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -12,6 +13,8 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.json({ message: "OpportunityHub API is running" });
 });
+
+app.use("/api/health", healthRoutes);
 
 // Connect to the database first, then start the server
 await connectDB();
