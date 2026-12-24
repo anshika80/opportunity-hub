@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import connectDB from "./src/config/db.js";
 import healthRoutes from "./src/routes/healthRoutes.js";
+import authRoutes from "./src/routes/authRoutes.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -15,6 +16,8 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/health", healthRoutes);
+app.use("/api/auth", authRoutes);
+
 
 // Connect to the database first, then start the server
 await connectDB();
