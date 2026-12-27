@@ -1,6 +1,8 @@
 import { Routes, Route, Navigate } from "react-router";
 import AppLayout from "./components/AppLayout.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import Login from "./pages/Login.jsx";
+import Register from "./pages/Register.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Opportunities from "./pages/Opportunities.jsx";
 import Tracker from "./pages/Tracker.jsx";
@@ -11,12 +13,15 @@ function App() {
     <Routes>
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
 
-      {/* Pages that show the sidebar */}
-      <Route element={<AppLayout />}>
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/opportunities" element={<Opportunities />} />
-        <Route path="/tracker" element={<Tracker />} />
+      {/* Only logged-in users can open these pages */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/opportunities" element={<Opportunities />} />
+          <Route path="/tracker" element={<Tracker />} />
+        </Route>
       </Route>
 
       <Route path="*" element={<NotFound />} />
