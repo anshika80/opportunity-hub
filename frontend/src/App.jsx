@@ -5,6 +5,7 @@ import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Opportunities from "./pages/Opportunities.jsx";
+import NewOpportunity from "./pages/NewOpportunity.jsx";
 import Tracker from "./pages/Tracker.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
@@ -20,6 +21,7 @@ function App() {
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/opportunities" element={<Opportunities />} />
+          <Route path="/opportunities/new" element={<NewOpportunity />} />
           <Route path="/tracker" element={<Tracker />} />
         </Route>
       </Route>
